@@ -1,0 +1,17 @@
+- [x] 1) Re-architect as production-grade services in same project
+- [x] 2) Add cross-process file locking
+- [x] 3) Add backup + rollback-on-failure flow
+- [x] 4) Add structured audit logging with rotation
+- [x] 5) Add YAML schema validation + auto-repair
+- [x] 6) Add optional encryption mode (Fernet) for API keys
+- [x] 7) Keep SambaNova/Groq-only behavior
+- [x] 8) Improve Tkinter UX status/progress + non-blocking worker queue
+- [x] 9) Run syntax check
+- [x] 10) Run functional tests (update + rollback path)
+
+- [x] 11) Add dynamic Treeview table (account/provider/masked key/status)
+- [x] 12) Add safe delete flow for selected key from YAML
+- [x] 13) Add provider-aware status indicator for each key
+- [x] 14) Add multi-threaded background workers for refresh/validate/delete
+- [x] 15) Wire new queue events + UI state management with no freeze
+- [x] 16) Run syntax check after new UI/data changes

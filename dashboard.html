@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KURDOST System Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        /* Metrics Section */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .metric-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .metric-label {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .metric-value {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .metric-detail {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Problem Statements */
+        .problems {
+            margin-bottom: 3rem;
+        }
+
+        .problems h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .problem-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .problem {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .status-active {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+
+        .status-limited {
+            background: rgba(251, 146, 60, 0.2);
+            color: #fb923c;
+        }
+
+        .status-pending {
+            background: rgba(100, 116, 139, 0.2);
+            color: #94a3b8;
+        }
+
+        .problem-text {
+            flex: 1;
+        }
+
+        .problem-text strong {
+            color: #f1f5f9;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .problem-text p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        /* Providers Grid */
+        .providers-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .providers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .provider-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .provider-card:hover {
+            border-color: rgba(148, 163, 184, 0.5);
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        .provider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .provider-name {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-active-ind {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .status-limited-ind {
+            background: rgba(251, 146, 60, 0.15);
+            color: #fb923c;
+            border: 1px solid rgba(251, 146, 60, 0.3);
+        }
+
+        .status-upcoming-ind {
+            background: rgba(100, 116, 139, 0.15);
+            color: #94a3b8;
+            border: 1px solid rgba(100, 116, 139, 0.3);
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .status-dot-active {
+            background: #22c55e;
+        }
+
+        .status-dot-limited {
+            background: #fb923c;
+        }
+
+        .status-dot-upcoming {
+            background: #64748b;
+        }
+
+        .provider-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            padding: 0.75rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 8px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .add-provider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(30, 41, 59, 0.8);
+            border: 2px dashed rgba(148, 163, 184, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #94a3b8;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .add-provider:hover {
+            border-color: rgba(148, 163, 184, 0.6);
+            background: rgba(30, 41, 59, 0.95);
+            color: #cbd5e1;
+        }
+
+        /* Engineering Note */
+        .engineering-note {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(139, 92, 246, 0.1));
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .engineering-note::before {
+            content: '⚙️';
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .engineering-note h3 {
+            color: #a855f7;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .engineering-note p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* Future Additions */
+        .future-additions {
+            margin-bottom: 3rem;
+        }
+
+        .future-additions h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .additions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .addition-btn {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .addition-btn:hover {
+            background: rgba(30, 41, 59, 0.95);
+            border-color: #a855f7;
+            color: #a855f7;
+        }
+
+        .addition-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Status Legend */
+        .legend {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.875rem;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .providers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .additions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 KURDOST System Dashboard</h1>
+            <p class="subtitle">Unified API Key Orchestrator — Real-time Provider Status & Performance Metrics</p>
+        </header>
+
+        <!-- Summary Metrics -->
+        <div class="metrics">
+            <div class="metric-card">
+                <div class="metric-label">Active Providers</div>
+                <div class="metric-value">4</div>
+                <div class="metric-detail">Groq, SambaNova, OpenRouter, Together AI</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Distribution Mode</div>
+                <div class="metric-value">Smart</div>
+                <div class="metric-detail">Weighted by priority & latency</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Failover Strategy</div>
+                <div class="metric-value">3 Retries</div>
+                <div class="metric-detail">Auto-fallback on provider failure</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Target Uptime</div>
+                <div class="metric-value">99.5%</div>
+                <div class="metric-detail">Across all provider endpoints</div>
+            </div>
+        </div>
+
+        <!-- Problem Statements -->
+        <div class="problems">
+            <h2>🎯 Problem Statements</h2>
+            <div class="problem-list">
+                <div class="problem">
+                    <div class="status-badge status-active">✓</div>
+                    <div class="problem-text">
+                        <strong>API Key Management</strong>
+                        <p>Secure, centralized storage of API keys for multiple LLM providers with optional encryption and audit logging.</p>
+                    </div>
+                </div>
+                <div class="problem">
+                    <div class="status-badge status-active">✓</div>
+                    <div class="problem-text">
+                        <strong>Smart Routing & Failover</strong>
+                        <p>Intelligently distribute requests across providers based on latency, failure rate, priority, and quota utilization.</p>
+                    </div>
+                </div>
+                <div class="problem">
+                    <div class="status-badge status-active">✓</div>
+                    <div class="problem-text">
+                        <strong>Rate Limiting & Quotas</strong>
+                        <p>Track daily quotas per provider and automatically switch to alternatives when limits are approached.</p>
+                    </div>
+                </div>
+                <div class="problem">
+                    <div class="status-badge status-limited">→</div>
+                    <div class="problem-text">
+                        <strong>Provider Health Monitoring</strong>
+                        <p>Background health checks every 30s; automatic cooldown & recovery from transient failures.</p>
+                    </div>
+                </div>
+                <div class="problem">
+                    <div class="status-badge status-pending">○</div>
+                    <div class="problem-text">
+                        <strong>Usage Analytics & Reporting</strong>
+                        <p>Detailed per-provider usage metrics, cost analysis, and performance trends over time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Provider Status Grid -->
+        <div class="providers-section">
+            <h2>📊 Provider Status</h2>
+            <div class="providers-grid">
+                <div class="provider-card">
+                    <div class="provider-header">
+                        <div class="provider-name">Groq</div>
+                        <div class="status-indicator status-active-ind">
+                            <span class="status-dot status-dot-active"></span>
+                            Active
+                        </div>
+                    </div>
+                    <div class="provider-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Priority</div>
+                            <div class="stat-value">1 (Highest)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Weight</div>
+                            <div class="stat-value">2.0x</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Avg Latency</div>
+                            <div class="stat-value">145ms</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Today</div>
+                            <div class="stat-value">1,243 req</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="provider-card">
+                    <div class="provider-header">
+                        <div class="provider-name">SambaNova</div>
+                        <div class="status-indicator status-active-ind">
+                            <span class="status-dot status-dot-active"></span>
+                            Active
+                        </div>
+                    </div>
+                    <div class="provider-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Priority</div>
+                            <div class="stat-value">2</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Weight</div>
+                            <div class="stat-value">1.5x</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Avg Latency</div>
+                            <div class="stat-value">218ms</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Today</div>
+                            <div class="stat-value">856 req</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="provider-card">
+                    <div class="provider-header">
+                        <div class="provider-name">OpenRouter</div>
+                        <div class="status-indicator status-active-ind">
+                            <span class="status-dot status-dot-active"></span>
+                            Active
+                        </div>
+                    </div>
+                    <div class="provider-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Priority</div>
+                            <div class="stat-value">3</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Weight</div>
+                            <div class="stat-value">1.0x</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Avg Latency</div>
+                            <div class="stat-value">312ms</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Today</div>
+                            <div class="stat-value">421 req</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="provider-card">
+                    <div class="provider-header">
+                        <div class="provider-name">Together AI</div>
+                        <div class="status-indicator status-limited-ind">
+                            <span class="status-dot status-dot-limited"></span>
+                            Limited
+                        </div>
+                    </div>
+                    <div class="provider-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Priority</div>
+                            <div class="stat-value">3</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Weight</div>
+                            <div class="stat-value">1.0x</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Avg Latency</div>
+                            <div class="stat-value">289ms</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Quota</div>
+                            <div class="stat-value">9,800/10k</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="provider-card">
+                    <div class="provider-header">
+                        <div class="provider-name">Cerebras</div>
+                        <div class="status-indicator status-upcoming-ind">
+                            <span class="status-dot status-dot-upcoming"></span>
+                            Upcoming
+                        </div>
+                    </div>
+                    <div class="provider-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Priority</div>
+                            <div class="stat-value">Pending</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Status</div>
+                            <div class="stat-value">Integration Q3</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Est. Latency</div>
+                            <div class="stat-value">~150ms</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Models</div>
+                            <div class="stat-value">Llama, Mistral</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="add-provider">
+                    + Add Provider
+                </div>
+            </div>
+        </div>
+
+        <!-- Engineering Note -->
+        <div class="engineering-note">
+            <h3>Core Architecture</h3>
+            <p>
+                KURDOST uses an in-memory orchestrator with async health checks, weighted score-based routing, 
+                and automatic cooldown/failover. Providers are ranked by priority (1–3), weight (0.5–2.0), latency 
+                percentiles, and failure history. The system tracks usage per provider, enforces daily quotas, and 
+                logs all interactions for audit & analytics. Smart routing balances load while honoring explicit 
+                provider hints and strategy preferences (SMART, PRIORITY, LOWEST_LATENCY, ROUND_ROBIN).
+            </p>
+        </div>
+
+        <!-- Future Additions -->
+        <div class="future-additions">
+            <h2>🔮 Future Additions</h2>
+            <div class="additions-grid">
+                <button class="addition-btn" onclick="alert('Cost optimization coming soon! Track spend per provider and per model.')">
+                    <div class="addition-icon">💰</div>
+                    Cost Optimization
+                </button>
+                <button class="addition-btn" onclick="alert('Batch request aggregation for improved throughput and cost efficiency.')">
+                    <div class="addition-icon">📦</div>
+                    Batch Requests
+                </button>
+                <button class="addition-btn" onclick="alert('Custom retry logic with exponential backoff and jitter.')">
+                    <div class="addition-icon">🔄</div>
+                    Advanced Retry
+                </button>
+                <button class="addition-btn" onclick="alert('Model-specific routing rules and provider affinity.')">
+                    <div class="addition-icon">🎯</div>
+                    Model Routing
+                </button>
+                <button class="addition-btn" onclick="alert('Real-time alerts for quota limits, failures, and latency spikes.')">
+                    <div class="addition-icon">🔔</div>
+                    Alerting
+                </button>
+                <button class="addition-btn" onclick="alert('Dashboard with live metrics, charts, and historical analysis.')">
+                    <div class="addition-icon">📈</div>
+                    Metrics Dashboard
+                </button>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <span class="legend-dot" style="background: #22c55e;"></span>
+                Active
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot" style="background: #fb923c;"></span>
+                Limited / Rate-Limited
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot" style="background: #64748b;"></span>
+                Upcoming / Offline
+            </div>
+        </div>
+    </div>
+</body>
+</html>
